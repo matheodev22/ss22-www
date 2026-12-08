@@ -13,47 +13,33 @@ export default function Home() {
   const featured = useMemo(() => products.filter(p => p.featured).slice(0, 4), [products]);
   const categories = useMemo(() => [...new Set(products.map(p => p.category).filter(Boolean))].slice(0, 5), [products]);
   const categoryProducts = categories.map(category => ({ category, product: products.find(p => p.category === category && p.image_url) })).filter(x => x.product);
-  const availableProducts = products.filter(p => p.stock_status !== "sold_out" && p.stock_status !== "on_request");
-  const [showreel] = useState(() => Math.random() < 0.5 ? "/media/video.mp4" : "/media/nas.mp4");
+
 
   return <main className="store-home">
     <section className="campaign-hero ss22-hero-v2">
       <div className="ss22-hero-inner">
+        <div className="ss22-hero-visual ss22-owner-visual" aria-label="SS22.WWW detrás de la tienda">
+          <video autoPlay muted loop playsInline preload="metadata" poster="/brand-cover.svg" aria-label="Presentación de SS22.WWW">
+            <source src="/media/nas.mp4" type="video/mp4"/>
+          </video>
+          <div className="ss22-owner-shade"/>
+          <div className="ss22-visual-caption"><span>SS22.WWW / DETRÁS DE LA SELECCIÓN</span><span>BUENOS AIRES</span></div>
+          <span className="ss22-owner-stamp">CURATED BY SS22</span>
+        </div>
         <div className="ss22-hero-copy">
           <span className="ss22-eyebrow"><i/> SS22.WWW · BUENOS AIRES</span>
-          <h1>VESTITE<br/><em>A TU MANERA.</em></h1>
-          <p>Prendas seleccionadas, piezas de archivo y nuevos ingresos. Encontrá tu próxima prenda.</p>
-          <div className="ss22-hero-actions">
-            <Link to="/tienda" className="ss22-primary-cta">EXPLORAR TIENDA <ArrowUpRight size={17}/></Link>
-            <span>INDUMENTARIA · ENVÍOS A TODO EL PAÍS</span>
+          <p className="ss22-hero-kicker">INDUMENTARIA / ARCHIVE / STREETWEAR</p>
+          <h1>PIEZAS<br/><em>CON IDENTIDAD.</em></h1>
+          <p>Una selección de prendas elegidas para encontrar algo distinto. Explorá el catálogo y elegí cómo comprar.</p>
+          <div className="ss22-hero-actions ss22-hero-actions-compact">
+            <Link to="/tienda" className="ss22-primary-cta">EXPLORAR TIENDA <ArrowUpRight size={16}/></Link>
+            <Link to="/tienda?tipo=stock" className="ss22-mini-filter">STOCK INMEDIATO <ArrowUpRight size={13}/></Link>
+            <Link to="/tienda?tipo=encargos" className="ss22-mini-filter">ENCARGOS <ArrowUpRight size={13}/></Link>
           </div>
+          <div className="ss22-hero-meta"><span>PRENDAS SELECCIONADAS</span><i/><span>ENVÍOS A TODO EL PAÍS</span></div>
         </div>
-        <div className="ss22-hero-visual">
-          <video key={showreel} autoPlay muted loop playsInline preload="metadata" poster="/brand-cover.svg" aria-label="SS22 editorial video">
-            <source src={showreel} type="video/mp4"/>
-          </video>
-          <div className="ss22-video-overlay">
-            <span className="ss22-video-kicker">NUEVOS INGRESOS · SS22.WWW</span>
-            <strong>PRENDAS QUE<br/><em>HABLAN POR VOS.</em></strong>
-            <Link to="/tienda" className="ss22-video-link">DESCUBRIR PRENDAS <ArrowUpRight size={16}/></Link>
-          </div>
-          <div className="ss22-visual-caption"><span>SS22.WWW / SELECCIÓN ACTUAL</span><span>BUENOS AIRES</span></div>
-        </div>
-        <div className="ss22-hero-bottom"><span>PRENDAS SELECCIONADAS · SS22.WWW</span><span>DESLIZÁ PARA DESCUBRIR ↓</span></div>
+        <div className="ss22-hero-bottom"><span>SS22.WWW · INDUMENTARIA</span><span>DESLIZÁ PARA DESCUBRIR ↓</span></div>
       </div>
-    </section>
-
-    <section className="ss22-buy-paths container" aria-label="Elegí cómo comprar">
-      <Link to="/tienda?tipo=stock" className="ss22-path-card ss22-path-stock">
-        <span className="ss22-path-index">01 / COMPRA DIRECTA</span>
-        <div><span className="ss22-path-label">LISTO PARA ENVIAR</span><h2>STOCK<br/>INMEDIATO<span>.</span></h2><p>{availableProducts.length ? `${availableProducts.length} ${availableProducts.length === 1 ? "prenda disponible" : "prendas disponibles"} para comprar ahora.` : "Prendas disponibles para comprar ahora."}</p></div>
-        <span className="ss22-path-link">VER STOCK INMEDIATO <ArrowUpRight size={17}/></span>
-      </Link>
-      <Link to="/tienda?tipo=encargos" className="ss22-path-card ss22-path-order">
-        <span className="ss22-path-index">02 / PRODUCTOS A PEDIDO</span>
-        <div><span className="ss22-path-label">PEDÍ LO QUE ESTÁS BUSCANDO</span><h2>ENCARGOS<span>.</span></h2><p>Encontrá prendas que se consiguen por pedido. Elegí, consultá y comprá desde la tienda.</p></div>
-        <span className="ss22-path-link">VER ENCARGOS <ArrowUpRight size={17}/></span>
-      </Link>
     </section>
     <section className="store-benefits container">
       <div><Truck/><span><b>Envíos a todo el país</b><small>Elegí cómo recibir tu pedido</small></span></div>

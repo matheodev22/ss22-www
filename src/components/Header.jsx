@@ -29,8 +29,6 @@ export default function Header() {
       <nav className={open ? "main-nav open" : "main-nav"}>
         <NavLink to="/" onClick={() => setOpen(false)}>Inicio</NavLink>
         <NavLink to="/tienda" onClick={() => setOpen(false)}>Tienda</NavLink>
-        <NavLink to="/tienda?tipo=stock" onClick={() => setOpen(false)}>Stock inmediato</NavLink>
-        <NavLink to="/tienda?tipo=encargos" onClick={() => setOpen(false)}>Encargos</NavLink>
         <NavLink to="/preguntas" onClick={() => setOpen(false)}>Ayuda</NavLink>
       </nav>
       <div className="nav-actions"><Link className="nav-account" to="/cuenta"><UserRound size={18}/><span>Mi cuenta</span></Link><Link to="/carrito" className="cart-link" aria-label={`Carrito, ${count} productos`}><ShoppingBag size={19}/><span>{count}</span></Link></div>
