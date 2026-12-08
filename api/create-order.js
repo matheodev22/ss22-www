@@ -22,7 +22,6 @@ export default async function handler(req, res) {
 
   try {
     const token = req.headers.authorization?.replace(/^Bearer\s+/i, '');
-    if (!token) return res.status(401).json({ error: 'Iniciá sesión para continuar.' });
     if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
       return res.status(500).json({ error: 'Falta configurar Supabase en el servidor.' });
     }
@@ -30,14 +29,21 @@ export default async function handler(req, res) {
     const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
-    const { data: authData, error: authError } = await supabase.auth.getUser(token);
-    if (authError || !authData.user) return res.status(401).json({ error: 'La sesión no es válida. Volvé a ingresar.' });
+    let customerUser = null;
+    if (token) {
+      const { data: authData, error: authError } = await supabase.auth.getUser(token);
+      if (authError || !authData.user) return res.status(401).json({ error: 'La sesión no es válida. Volvé a ingresar o continuá como invitado.' });
+      customerUser = authData.user;
+    }
 
     const { items, customer } = req.body || {};
-    if (!Array.isArray(items) || !items.length) return res.status(400).json({ error: 'El carrito está vacío.' });
+    if (!Array.isArray(items) || !items.length || items.length > 30) return res.status(400).json({ error: 'El carrito está vacío o contiene demasiados artículos.' });
     for (const field of ['name', 'email', 'phone', 'address', 'city', 'postal_code']) {
       if (!customer?.[field]?.trim()) return res.status(400).json({ error: 'Completá todos los datos de entrega.' });
     }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(customer.email || '').trim())) return res.status(400).json({ error: 'Ingresá un correo electrónico válido.' });
+    if (String(customer.name).length > 120 || String(customer.phone).length > 50 || String(customer.address).length > 200 || String(customer.city).length > 120) return res.status(400).json({ error: 'Revisá los datos ingresados; alguno supera el largo permitido.' });
 
     const ids = [...new Set(items.map(item => item.product_id).filter(id => typeof id === 'string' && !id.startsWith('demo-')))];
     if (ids.length === 0 || items.some(item => typeof item.product_id !== 'string' || item.product_id.startsWith('demo-'))) return res.status(400).json({ error: 'Hay productos de demostración. Cargá productos reales en el administrador antes de vender.' });
@@ -87,7 +93,7 @@ export default async function handler(req, res) {
     const grandTotal = subtotal + shippingAmount;
 
     const { data: order, error: orderError } = await supabase.from('orders').insert({
-      user_id: authData.user.id,
+      user_id: customerUser?.id || null,
       status: 'shipping_quoted',
       total_amount: subtotal,
       deposit_amount: grandTotal,

@@ -30,18 +30,20 @@ export default function Checkout() {
 
   async function submit(e) {
     e.preventDefault(); setMessage("");
-    if (!user) { setMessage("Para continuar, iniciá sesión o creá tu cuenta."); return; }
     if (!items.length) { setMessage("Tu carrito está vacío."); return; }
     if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) { setMessage("Ingresá un correo electrónico válido para recibir las novedades del pedido."); return; }
     if (!postal.valid) { setMessage(postal.message || "Ingresá un código postal válido."); return; }
     if (shipping == null) { setMessage("No pudimos calcular el envío para ese código postal."); return; }
     setBusy(true);
     try {
-      const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
-      if (sessionError || !sessionData.session?.access_token) throw new Error("Tu sesión venció. Volvé a ingresar.");
+      const headers = { "Content-Type": "application/json" };
+      if (supabase) {
+        const { data: sessionData } = await supabase.auth.getSession();
+        if (sessionData.session?.access_token) headers.Authorization = `Bearer ${sessionData.session.access_token}`;
+      }
       const response = await fetch("/api/create-order", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${sessionData.session.access_token}` },
+        headers,
         body: JSON.stringify({
           items: items.map(item => ({ product_id: item.product.id, quantity: item.quantity, size: item.size, color: item.color })),
           customer: { ...form, shipping_zone: shippingZone, postal_code: postal.normalized }
@@ -59,7 +61,7 @@ export default function Checkout() {
     <div className="page-title"><p className="eyebrow">PEDIDO REGISTRADO</p><h1>¡Listo!<span>.</span></h1></div>
     <section className="transfer-card">
       <p>Registramos tu pedido <strong>#{createdOrder.id.slice(0,8).toUpperCase()}</strong>.</p>
-      <p>Te enviaremos las novedades a <strong>{form.email}</strong>.</p>
+      <p>Te enviaremos las novedades a <strong>{form.email}</strong> y, si hace falta, te contactaremos al <strong>{form.phone}</strong>.</p>
       {createdOrder.emails?.customer?.sent ? <p className="notice">Te enviamos el correo de confirmación.</p> : <p className="notice">El pedido quedó registrado, pero no pudimos enviar el correo de confirmación. Podés continuar con la transferencia y contactarnos por WhatsApp.</p>}
       {createdOrder.emails?.admin?.sent === false && <p className="fine-print">La notificación interna por correo tampoco pudo enviarse; el pedido igualmente quedó guardado en el sistema.</p>}
       <h2>Transferencia bancaria</h2>
@@ -72,8 +74,8 @@ export default function Checkout() {
       <div className="transfer-detail"><span>Prendas con descuentos aplicados</span><strong>{money(createdOrder.subtotal)}</strong></div>
       <div className="transfer-detail"><span>Envío</span><strong>{createdOrder.shipping_amount === 0 ? "GRATIS" : money(createdOrder.shipping_amount)}</strong></div>
       <div className="transfer-detail"><span>Total del pedido</span><strong>{money(createdOrder.total)}</strong></div>
-      <p className="fine-print">Podés consultar el pedido y los datos de transferencia en “Mis pedidos”.</p>
-      <Link to="/pedidos" className="button button-dark full-button">Ver mis pedidos</Link>
+      <p className="fine-print">Guardá tu número de pedido. No necesitás crear una cuenta para comprar; te enviaremos las actualizaciones por correo y podremos contactarte por teléfono.</p>
+      {user && <Link to="/pedidos" className="button button-dark full-button">Ver mis pedidos</Link>}
     </section>
   </main>;
 
@@ -82,8 +84,9 @@ export default function Checkout() {
     <div className="cart-layout">
       <form className="form-stack checkout-form" onSubmit={submit}>
         <h2>Datos de entrega</h2>
+        <p className="checkout-guest-note">Comprá como invitado. No necesitás registrarte ni iniciar sesión.</p>
         <label>Nombre y apellido<input name="name" autoComplete="name" required value={form.name} onChange={change}/></label>
-        <label>Correo electrónico<input type="email" name="email" autoComplete="email" required value={form.email} onChange={change} placeholder="tu@email.com"/><small>Te enviaremos la confirmación, el estado del pago y los datos del envío.</small></label>
+        <label>Correo electrónico<input type="email" name="email" autoComplete="email" required value={form.email} onChange={change} placeholder="tu@email.com"/><small>Te enviaremos la confirmación, el estado del pedido y el seguimiento a este correo.</small></label>
         <label>Teléfono<input name="phone" autoComplete="tel" required value={form.phone} onChange={change}/></label>
         <label>Dirección y número<input name="address" autoComplete="street-address" required value={form.address} onChange={change}/></label>
         <label>Localidad y provincia<input name="city" autoComplete="address-level2" required value={form.city} onChange={change}/></label>
@@ -93,9 +96,9 @@ export default function Checkout() {
           <label><input type="radio" name="shipping_method" value="branch" checked={form.shipping_method === "branch"} onChange={change}/> Retiro en sucursal de Correo Argentino</label>
         </fieldset>
         {form.shipping_method === "branch" && postal.valid && <p className="shipping-branch-info">{getBranchPickupInfo(postal.zone)}</p>}
-        <p className="shipping-delivery-note">(en caso de promociones de envío gratis solo aplicable en sucursales) Plazo estimado: 2 a 5 días hábiles desde el despacho.</p>
+        <p className="shipping-delivery-note">Plazo estimado: 2 a 5 días hábiles desde el despacho. Las promociones de envío gratis pueden tener condiciones según la modalidad.</p>
         <label>Indicaciones (opcional)<textarea name="notes" value={form.notes} onChange={change} placeholder="Piso, departamento u otra información útil"/></label>
-        <div className="payment-method-note"><strong>Pago por transferencia</strong><span>El pedido se registra con el total de prendas y envío. Encontrarás los datos de pago en Mis pedidos.</span></div>
+        <div className="payment-method-note"><strong>Pago por transferencia</strong><span>Al confirmar, vas a ver el alias y el total. También te enviaremos los datos al correo que ingreses.</span></div>
         {message && <p className="notice" role="alert">{message}</p>}
         <button className="button button-dark full-button" disabled={busy || !promotionsLoaded || !postal.valid}>{busy ? "Registrando pedido..." : !promotionsLoaded ? "Preparando total..." : "Confirmar pedido"}</button>
       </form>

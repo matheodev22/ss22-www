@@ -35,3 +35,10 @@ Si todavía no se ejecutó, abrir Supabase → SQL Editor y ejecutar `supabase/s
 
 ## Promoción automática
 Al comprar dos prendas o más se aplica automáticamente un 10% adicional sobre el subtotal de prendas, después de las promociones individuales activas. El servidor vuelve a calcularlo antes de guardar el pedido; no depende del navegador.
+
+
+## Compra como invitado (sin cuenta)
+El checkout permite confirmar pedidos sin iniciar sesión. Se guardan nombre, email, teléfono y datos de entrega; `user_id` queda en `NULL`. El administrador recibe el aviso en `ADMIN_NOTIFICATION_EMAIL` y el comprador recibe la confirmación en el correo ingresado. Las actualizaciones de pago y seguimiento continúan usando `customer_email`. Para habilitarlo en una base existente, ejecutar la actualización SQL incluida en `supabase/ss22-checkout-email-y-promociones.sql` (incluye `ALTER COLUMN user_id DROP NOT NULL`).
+
+## Promociones visibles en la portada
+La portada muestra las promociones activas que existen en `store_promotions`. Este proyecto maneja beneficios automáticos (descuento/envío gratis), no códigos de cupón ingresables. El estado `active` es el único indicador de vigencia en el esquema actual; no hay fechas de inicio o vencimiento.

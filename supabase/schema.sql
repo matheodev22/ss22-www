@@ -29,7 +29,7 @@ create table if not exists public.products (
 
 create table if not exists public.orders (
   id uuid primary key default gen_random_uuid(),
-  user_id uuid not null references auth.users(id),
+  user_id uuid references auth.users(id),
   status text not null default 'pending_payment' check (status in ('pending_payment','paid','ordered','in_transit','arrived','ready','completed','cancelled')),
   total_amount numeric(12,2) not null,
   deposit_amount numeric(12,2) not null,

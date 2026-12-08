@@ -4,6 +4,8 @@
 create extension if not exists pgcrypto;
 
 alter table public.orders add column if not exists customer_email text;
+-- Permite pedidos de invitados: el correo y teléfono quedan asociados al pedido, sin cuenta.
+alter table public.orders alter column user_id drop not null;
 alter table public.orders add column if not exists shipping_zone text not null default 'amba';
 alter table public.orders add column if not exists shipping_method text not null default 'home';
 alter table public.orders add column if not exists shipping_postal_code text;

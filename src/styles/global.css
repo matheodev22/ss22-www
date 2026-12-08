@@ -1149,3 +1149,42 @@ body{background:#f5f4f1;color:#111;-webkit-font-smoothing:antialiased}
  .shop-type-tabs button{padding:10px 16px!important;min-height:40px}
 }
 @media(prefers-reduced-motion:reduce){.ss22-entry-pill{transition:none}}
+
+/* SS22 · portada, categorías y compra simple */
+.ss22-home-categories{padding-top:34px;padding-bottom:24px}
+.ss22-home-categories .store-section-head{margin-bottom:17px}
+.ss22-home-categories .store-section-head h2{font-size:clamp(21px,3vw,29px);font-weight:500;letter-spacing:-.045em}
+.ss22-home-categories .category-tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.ss22-home-categories .category-tile{height:clamp(150px,22vw,245px);border-radius:5px;background:#e9e9e9}
+.ss22-home-categories .category-tile img{filter:saturate(.82);transition:transform .45s ease,filter .45s ease}
+.ss22-home-categories .category-tile:hover img{transform:scale(1.045);filter:saturate(1)}
+.ss22-home-categories .category-tile>span{font-size:11px;letter-spacing:.35px;text-transform:none}
+.ss22-active-promos{padding-top:20px;padding-bottom:16px}
+.ss22-promo-heading{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.ss22-promo-heading h2{margin:0;font-size:15px;font-weight:600;letter-spacing:-.02em}
+.ss22-promo-list{display:flex;gap:9px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:thin}
+.ss22-promo-chip{flex:0 0 auto;min-width:190px;max-width:260px;display:flex;flex-direction:column;gap:5px;padding:13px 15px;border:1px solid #e5e5e5;border-radius:13px;background:#fafafa}
+.ss22-promo-chip strong{font-size:12px;font-weight:650}
+.ss22-promo-chip span{font-size:11px;color:#444;line-height:1.4}
+.ss22-promo-chip small{font-size:9px;color:#888}
+.ss22-entry-links{gap:10px;padding-top:20px}
+.ss22-entry-pill{min-height:46px;padding:0 22px;border-radius:999px;font-size:12px;gap:9px;box-shadow:0 2px 10px rgba(0,0,0,.035)}
+.ss22-entry-pill:focus-visible,.shop-type-tabs button:focus-visible{outline:2px solid #111;outline-offset:3px}
+.checkout-guest-note{margin:-7px 0 7px;padding:12px 14px;border:1px solid #e8e8e8;border-radius:12px;background:#fafafa;font-size:12px;color:#444}
+@media(max-width:700px){
+ .ss22-intro-video{height:clamp(300px,112vw,500px)!important;max-height:500px}
+ .ss22-intro{padding-bottom:17px}
+ .ss22-entry-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 16px 0}
+ .ss22-entry-pill{width:100%;min-height:46px;padding:0 10px;font-size:11px;justify-content:center}
+ .ss22-home-categories{padding-top:26px;padding-bottom:14px}
+ .ss22-home-categories .store-section-head{margin-bottom:13px}
+ .ss22-home-categories .store-section-head h2{font-size:21px}
+ .ss22-home-categories .category-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .ss22-home-categories .category-tile{height:clamp(145px,47vw,215px)}
+ .ss22-home-categories .category-tile:last-child:nth-child(odd){grid-column:auto;height:clamp(145px,47vw,215px)}
+ .ss22-home-categories .category-tile>span{font-size:10px;left:10px;right:10px;bottom:10px}
+ .ss22-active-promos{padding-top:14px;padding-bottom:8px}
+ .ss22-promo-chip{min-width:175px;padding:11px 12px}
+ .ss22-latest-minimal{padding-top:24px}
+}
+@media(prefers-reduced-motion:reduce){.ss22-home-categories .category-tile img{transition:none}}
