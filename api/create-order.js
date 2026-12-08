@@ -120,10 +120,11 @@ export default async function handler(req, res) {
     }
 
     const orderCode = order.id.slice(0, 8).toUpperCase();
-    const adminEmail = process.env.ADMIN_NOTIFICATION_EMAIL;
+    const adminEmail = process.env.ADMIN_NOTIFICATION_EMAIL || 'mathwo990@gmail.com';
     const customerEmail = customer.email.trim().toLowerCase();
     const safe = safeText;
-    const orderHtml = `<h2>Nuevo pedido #${orderCode}</h2><p><b>${safe(customer.name)}</b> realizó un pedido.</p><p>Email: ${safe(customerEmail)}<br>Teléfono: ${safe(customer.phone)}<br>Entrega: ${safe(customer.address)}, ${safe(customer.city)} · CP ${safe(postal.normalized)}<br>Modalidad: ${method === 'branch' ? 'Sucursal' : 'Domicilio'}</p><p>Prendas: $${subtotal.toLocaleString('es-AR')}<br>Envío: $${shippingAmount.toLocaleString('es-AR')}<br><b>Total: $${grandTotal.toLocaleString('es-AR')}</b></p><p>Estado: pendiente de comprobante y aprobación manual.</p>`;
+    const itemLines = orderItems.map(item => `<li>${item.quantity} × ${safe(item.name)} · Talle ${safe(item.size || '—')} · Color ${safe(item.color || '—')} · ${(item.unit_price * item.quantity).toLocaleString('es-AR')}</li>`).join('');
+    const orderHtml = `<h2>Nuevo pedido #${orderCode}</h2><p><b>${safe(customer.name)}</b> realizó un pedido.</p><p>Email: ${safe(customerEmail)}<br>Teléfono: ${safe(customer.phone)}<br>Entrega: ${safe(customer.address)}, ${safe(customer.city)} · CP ${safe(postal.normalized)}<br>Modalidad: ${method === 'branch' ? 'Sucursal' : 'Domicilio'}</p><h3>Productos</h3><ul>${itemLines}</ul><p>Prendas: ${subtotal.toLocaleString('es-AR')}<br>Envío: ${shippingAmount.toLocaleString('es-AR')}<br><b>Total: ${grandTotal.toLocaleString('es-AR')}</b></p><p>Estado: pendiente de comprobante y aprobación manual.</p>`;
     const customerHtml = `<h2>¡Gracias por tu compra!</h2><p>Hola ${safe(customer.name)}, registramos tu pedido <b>#${orderCode}</b>.</p><p><b>Total a transferir: $${grandTotal.toLocaleString('es-AR')}</b></p><p>Alias: <b>ss22.www</b><br>Titular: Matheo Martinez</p><p>Enviá el comprobante por WhatsApp al 11 5415-4628 o por Instagram @ss22.www. El pedido se confirma cuando verifiquemos el pago.</p><p>Te enviaremos la información del despacho y seguimiento a este correo.</p>`;
     const [adminMailResult, customerMailResult] = await Promise.all([
       sendEmail({ to: adminEmail, subject: `SS22 · Nuevo pedido #${orderCode} — requiere comprobante`, html: emailLayout(orderHtml) }),
