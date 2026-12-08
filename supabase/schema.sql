@@ -19,7 +19,7 @@ create table if not exists public.products (
   image_url text,
   media_urls text[] not null default '{}',
   video_url text,
-  stock_status text not null default 'available' check (stock_status in ('available','sold_out')),
+  stock_status text not null default 'available' check (stock_status in ('available','on_request','sold_out')),
   sizes text[] not null default '{}',
   colors text[] not null default '{}',
   featured boolean not null default false,

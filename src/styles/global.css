@@ -996,3 +996,51 @@ body{background:#f5f4f1;color:#111;-webkit-font-smoothing:antialiased}
  .footer{padding-top:40px}.footer-grid{grid-template-columns:1fr 1fr;gap:26px 15px}
 }
 @media(prefers-reduced-motion:reduce){.ss22-path-card,.ss22-primary-cta,.product-image img{transition:none}}
+
+
+/* SS22 — refinamiento editorial, microinteracciones y navegación de catálogo */
+.ss22-hero-v2{background:#f1f0ec}
+.ss22-hero-copy h1{letter-spacing:-.09em}
+.ss22-hero-visual{border-radius:2px;box-shadow:0 22px 55px rgba(0,0,0,.12)}
+.ss22-hero-visual:after{background:linear-gradient(180deg,rgba(0,0,0,.22) 0%,rgba(0,0,0,.12) 30%,rgba(0,0,0,.72) 100%)}
+.ss22-video-overlay{position:absolute;z-index:3;left:clamp(20px,4vw,42px);right:20px;bottom:clamp(42px,7vw,72px);display:flex;flex-direction:column;align-items:flex-start;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.28);animation:ss22-rise .85s both}
+.ss22-video-kicker{font-size:8px;letter-spacing:2px;font-weight:700;margin-bottom:15px;color:rgba(255,255,255,.78)}
+.ss22-video-overlay strong{font:700 clamp(30px,4vw,54px)/.94 'Space Grotesk',sans-serif;letter-spacing:-.075em;max-width:95%}
+.ss22-video-overlay strong em{font-style:normal;color:#d6d2cb}
+.ss22-video-link{display:inline-flex;align-items:center;gap:16px;margin-top:22px;padding:12px 15px;border:1px solid rgba(255,255,255,.7);color:#fff;font-size:8px;font-weight:700;letter-spacing:1.3px;backdrop-filter:blur(8px);transition:background .25s,color .25s,transform .25s}
+.ss22-video-link:hover{background:#fff;color:#111;transform:translateY(-3px)}
+.ss22-visual-caption{top:18px}
+.ss22-path-card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,background .35s}
+.ss22-path-card:hover{transform:translateY(-7px);box-shadow:0 18px 34px rgba(0,0,0,.12)}
+.ss22-path-card:after{content:"";position:absolute;width:180px;height:180px;border:1px solid currentColor;border-radius:50%;right:-100px;top:-100px;opacity:.12;transition:transform .55s,opacity .35s;pointer-events:none}
+.ss22-path-card:hover:after{transform:scale(1.65);opacity:.22}
+.ss22-path-link{transition:letter-spacing .25s}
+.ss22-path-card:hover .ss22-path-link{letter-spacing:1.8px}
+.ss22-primary-cta,.button,.cart-link,.category-tabs button,.shop-type-tabs button{transition:transform .22s,background .22s,color .22s,border-color .22s,box-shadow .22s}
+.ss22-primary-cta:hover,.button:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.product-card{transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+.product-card:hover{transform:translateY(-4px)}
+.product-card .image-tag.is-on-request{background:#e8e2d8;color:#27231e}
+.shop-type-tabs{display:flex;gap:8px;align-items:center;margin:12px 0 23px;padding-bottom:13px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.shop-type-tabs::-webkit-scrollbar{display:none}
+.shop-type-tabs button{position:relative;flex:0 0 auto;border:1px solid #d9d7d1;background:transparent;color:#555;padding:13px 18px;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.shop-type-tabs button:hover{border-color:#111;color:#111;transform:translateY(-2px)}
+.shop-type-tabs button.active{background:#111;border-color:#111;color:#fff;box-shadow:0 5px 14px rgba(0,0,0,.1)}
+.shop-type-tabs button.active:after{content:"";position:absolute;left:18px;right:18px;bottom:-14px;height:2px;background:#9a2637}
+.shop-results-count{font-size:10px;color:#888;letter-spacing:.5px}
+.stock-label.on-request{background:#e9e4dc;color:#3b332b}
+.order-note{padding:12px 14px;background:#f1eee9;border-left:2px solid #9a2637;font-size:11px;line-height:1.65;color:#625b53}
+.category-tabs button:hover{transform:translateY(-2px)}
+@keyframes ss22-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){
+ .ss22-hero-visual{border-radius:1px;box-shadow:0 14px 30px rgba(0,0,0,.1)}
+ .ss22-video-overlay{left:18px;right:16px;bottom:42px}
+ .ss22-video-kicker{font-size:7px;letter-spacing:1.5px;margin-bottom:11px}
+ .ss22-video-overlay strong{font-size:clamp(29px,8vw,42px)}
+ .ss22-video-link{margin-top:16px;padding:11px 12px;font-size:7px}
+ .ss22-visual-caption{font-size:6px;letter-spacing:1px}
+ .shop-type-tabs{gap:6px;margin:8px 0 18px;padding-bottom:10px}
+ .shop-type-tabs button{padding:12px 13px;font-size:8px;letter-spacing:.7px}
+ .shop-type-tabs button.active:after{bottom:-11px;left:13px;right:13px}
+}
+@media(prefers-reduced-motion:reduce){.ss22-video-overlay{animation:none}.ss22-path-card,.ss22-primary-cta,.product-image img,.product-card,.shop-type-tabs button{transition:none!important}}

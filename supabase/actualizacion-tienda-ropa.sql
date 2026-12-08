@@ -44,6 +44,6 @@ alter table public.products
   add column if not exists stock_status text not null default 'available';
 alter table public.products drop constraint if exists products_stock_status_check;
 alter table public.products add constraint products_stock_status_check
-  check (stock_status in ('available','sold_out'));
+  check (stock_status in ('available','on_request','sold_out'));
 
 alter table public.orders add column if not exists tracking_number text;
