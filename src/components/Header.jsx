@@ -28,10 +28,12 @@ export default function Header() {
       <Link to="/" className="brand" aria-label="SS22.WWW inicio"><img className="brand-logo" src="/ss22-logo-original.png" alt="SS22.WWW"/></Link>
       <nav className={open ? "main-nav open" : "main-nav"}>
         <NavLink to="/" onClick={() => setOpen(false)}>Inicio</NavLink>
-        <div className="nav-categories"><NavLink to="/tienda" onClick={() => setOpen(false)}>Tienda <ChevronDown size={12}/></NavLink><div className="nav-dropdown">{categories.map(category => <Link key={category} to={`/tienda?categoria=${encodeURIComponent(category)}`} onClick={() => setOpen(false)}>{category}</Link>)}</div></div>
-        <NavLink to="/preguntas" onClick={() => setOpen(false)}>Preguntas frecuentes</NavLink>
+        <NavLink to="/tienda" onClick={() => setOpen(false)}>Tienda</NavLink>
+        <NavLink to="/tienda?disponibles=1" onClick={() => setOpen(false)}>Stock inmediato</NavLink>
+        <a href="https://wa.me/5491154154628?text=Hola%20SS22%2C%20quiero%20consultar%20por%20un%20encargo." target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>Encargos ↗</a>
+        <NavLink to="/preguntas" onClick={() => setOpen(false)}>Ayuda</NavLink>
       </nav>
-      <div className="nav-actions"><Link className="nav-account" to="/cuenta"><UserRound size={18}/><span>Mi cuenta</span></Link><Link to="/carrito" className="cart-link" aria-label="Carrito"><ShoppingBag size={19}/><span>{count}</span></Link></div>
+      <div className="nav-actions"><Link className="nav-account" to="/cuenta"><UserRound size={18}/><span>Mi cuenta</span></Link><Link to="/carrito" className="cart-link" aria-label={`Carrito, ${count} productos`}><ShoppingBag size={19}/><span>{count}</span></Link></div>
     </div>
   </header>;
 }

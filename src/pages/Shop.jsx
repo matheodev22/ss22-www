@@ -11,11 +11,11 @@ export default function Shop() {
   const [promotions, setPromotions] = useState([]);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState(searchParams.get("categoria") || "Todos");
-  const [onlyAvailable, setOnlyAvailable] = useState(false);
+  const [onlyAvailable, setOnlyAvailable] = useState(searchParams.get("disponibles") === "1");
   const [sortOrder, setSortOrder] = useState("price-desc");
   const [error, setError] = useState("");
   useEffect(() => { getProducts().then(setProducts).catch(e => setError(e.message)); getActivePromotions().then(setPromotions).catch(() => setPromotions([])); }, []);
-  useEffect(() => { setCategory(searchParams.get("categoria") || "Todos"); }, [searchParams]);
+  useEffect(() => { setCategory(searchParams.get("categoria") || "Todos"); setOnlyAvailable(searchParams.get("disponibles") === "1"); }, [searchParams]);
   const categories = ["Todos", ...new Set(products.map(p => p.category).filter(Boolean))];
   const filtered = useMemo(() => {
     const result = products.filter(p =>
@@ -33,7 +33,7 @@ export default function Shop() {
     return result;
   }, [products, promotions, category, query, onlyAvailable, sortOrder]);
   return <main className="page container">
-    <div className="page-title"><p className="eyebrow">SELECCIÓN SS22</p><h1>La tienda<span>.</span></h1><p>Filtrá por disponibilidad y ordená las prendas según el precio.</p></div>
+    <div className="page-title shop-page-title"><p className="eyebrow">SS22.WWW / CATÁLOGO</p><h1>{onlyAvailable ? <>Stock inmediato<span>.</span></> : <>La tienda<span>.</span></>}</h1><p>{onlyAvailable ? "Prendas disponibles para compra directa." : "Explorá la selección completa y encontrá tu próxima prenda."}</p></div>
     <div className="shop-tools">
       <label className="search-box"><Search size={17}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Buscar prendas..."/></label>
       <div className="category-tabs">{categories.map(c => <button key={c} className={category === c ? "active" : ""} onClick={() => { setCategory(c); if (c === "Todos") setSearchParams({}); else setSearchParams({ categoria: c }); }}>{c}</button>)}</div>

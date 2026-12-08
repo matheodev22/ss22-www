@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Truck, ShieldCheck, CreditCard } from "lucide-react";
+import { ArrowUpRight, Truck, ShieldCheck, CreditCard, PackageCheck, MessageCircle, Play } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { getProducts } from "../lib/products";
 import ProductCard from "../components/ProductCard";
@@ -13,25 +13,48 @@ export default function Home() {
   const featured = useMemo(() => products.filter(p => p.featured).slice(0, 4), [products]);
   const categories = useMemo(() => [...new Set(products.map(p => p.category).filter(Boolean))].slice(0, 5), [products]);
   const categoryProducts = categories.map(category => ({ category, product: products.find(p => p.category === category && p.image_url) })).filter(x => x.product);
+  const availableProducts = products.filter(p => p.stock_status !== "sold_out");
+  const [showreel] = useState(() => Math.random() < 0.5 ? "/media/video.mp4" : "/media/nas.mp4");
 
   return <main className="store-home">
-    <section className="campaign-hero">
-      <div className="campaign-image campaign-image-logo">
-        <img className="campaign-spinning-logo" src="/ss22-logo-original.png" alt="SS22.WWW" />
-        <div className="campaign-copy">
-          <span className="campaign-kicker">SS22.WWW </span>
-          <h1>Vestite<br/><em>a tu manera.</em></h1>
-          <p>Prendas seleccionadas. Nuevos ingresos y piezas para todos los días.</p>
-          <Link to="/tienda" className="campaign-button">EXPLORAR TIENDA <ArrowUpRight size={17}/></Link>
+    <section className="campaign-hero ss22-hero-v2">
+      <div className="ss22-hero-inner">
+        <div className="ss22-hero-copy">
+          <span className="ss22-eyebrow"><i/> SS22.WWW / BUENOS AIRES</span>
+          <h1>BUILT TO<br/><em>STAND OUT.</em></h1>
+          <p>Prendas seleccionadas. Piezas de archivo, streetwear y nuevos ingresos.</p>
+          <div className="ss22-hero-actions">
+            <Link to="/tienda" className="ss22-primary-cta">EXPLORAR COLECCIÓN <ArrowUpRight size={17}/></Link>
+            <span>CURATED CLOTHING · 2026</span>
+          </div>
         </div>
-        <span className="campaign-index">NUEVA COLECCIÓN / 2026</span>
+        <div className="ss22-hero-visual">
+          <video key={showreel} autoPlay muted loop playsInline preload="metadata" poster="/brand-cover.svg" aria-label="SS22 editorial video">
+            <source src={showreel} type="video/mp4"/>
+          </video>
+          <div className="ss22-visual-caption"><span>SS22 / VISUAL ARCHIVE</span><span>01 — 02</span></div>
+          <img src="/ss22-wordmark.svg" alt="SS22.WWW"/>
+        </div>
+        <div className="ss22-hero-bottom"><span>SELECTED PIECES. EVERYDAY UNIFORM.</span><span>SCROLL TO DISCOVER ↓</span></div>
       </div>
     </section>
 
+    <section className="ss22-buy-paths container" aria-label="Elegí cómo comprar">
+      <Link to="/tienda?disponibles=1" className="ss22-path-card ss22-path-stock">
+        <span className="ss22-path-index">01 / COMPRA DIRECTA</span>
+        <div><span className="ss22-path-label">LISTO PARA ENVIAR</span><h2>STOCK<br/>INMEDIATO<span>.</span></h2><p>{availableProducts.length ? `${availableProducts.length} ${availableProducts.length === 1 ? "prenda disponible" : "prendas disponibles"} para comprar ahora.` : "Prendas disponibles para comprar ahora."}</p></div>
+        <span className="ss22-path-link">VER STOCK <ArrowUpRight size={17}/></span>
+      </Link>
+      <a href="https://wa.me/5491154154628?text=Hola%20SS22%2C%20quiero%20consultar%20por%20un%20encargo." target="_blank" rel="noreferrer" className="ss22-path-card ss22-path-order">
+        <span className="ss22-path-index">02 / PEDIDO PERSONALIZADO</span>
+        <div><span className="ss22-path-label">LO BUSCAMOS POR VOS</span><h2>ENCARGOS<span>.</span></h2><p>¿Buscás una prenda que no está en stock? Consultanos por tu pedido.</p></div>
+        <span className="ss22-path-link">CONSULTAR ENCARGO <ArrowUpRight size={17}/></span>
+      </a>
+    </section>
     <section className="store-benefits container">
       <div><Truck/><span><b>Envíos a todo el país</b><small>Elegí cómo recibir tu pedido</small></span></div>
-      <div><ShieldCheck/><span><b>Compra segura</b><small>Seguimiento desde tu cuenta</small></span></div>
-      <div><CreditCard/><span><b>Pago coordinado</b><small>Transferencia bancaria</small></span></div>
+      <div><ShieldCheck/><span><b>Compra simple</b><small>Podés comprar sin registrarte</small></span></div>
+      <div><CreditCard/><span><b>Pago seguro</b><small>Opciones al finalizar tu compra</small></span></div>
     </section>
 
     <section className="ss22-promo-strip container ss22-promo-two-items">
