@@ -1102,3 +1102,40 @@ body{background:#f5f4f1;color:#111;-webkit-font-smoothing:antialiased}
  .ss22-hero-bottom{bottom:14px;font-size:6px}
 }
 @media(prefers-reduced-motion:reduce){.ss22-owner-visual,.ss22-owner-visual video,.ss22-hero-copy{animation:none!important}.ss22-mini-filter,.ss22-primary-cta{transition:none!important}}
+
+/* SS22 minimal video-first landing */
+.ss22-home-minimal{background:#fff;color:#111}
+.ss22-intro{width:100%;padding:0 0 34px;background:#fff}
+.ss22-intro-video{position:relative;width:100%;height:clamp(330px,58vw,690px);max-height:690px;overflow:hidden;background:#777;isolation:isolate}
+.ss22-intro-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 44%;filter:grayscale(1) brightness(.68) contrast(.9);opacity:.94}
+.ss22-intro-dim{position:absolute;inset:0;background:rgba(25,25,25,.13);pointer-events:none}
+.ss22-intro-logo{position:absolute;z-index:2;left:50%;top:50%;width:min(43vw,440px);max-height:54%;object-fit:contain;transform:translate(-50%,-50%);filter:brightness(0) invert(1);opacity:.84;pointer-events:none}
+.ss22-entry-links{display:flex;justify-content:center;align-items:center;gap:12px;padding:24px 16px 0}
+.ss22-entry-pill{display:inline-flex;align-items:center;justify-content:center;gap:13px;min-height:47px;padding:0 24px;border:1px solid #d8d8d8;border-radius:999px;background:#fff;color:#111;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.01em;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.ss22-entry-pill:hover{background:#111;color:#fff;border-color:#111;transform:translateY(-2px)}
+.ss22-latest-minimal{padding-top:38px;padding-bottom:70px}
+.ss22-latest-minimal .store-section-head{margin-bottom:20px}
+.ss22-latest-minimal .store-section-head h2{font-size:22px;font-weight:500;letter-spacing:-.04em}
+.ss22-latest-minimal .store-section-head>a{font-size:11px;text-transform:none;letter-spacing:0}
+.ss22-latest-minimal .product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.shop-page-title{margin-bottom:22px}
+.shop-page-title .eyebrow,.shop-page-title>p{display:none}
+.shop-page-title h1{font-size:clamp(32px,5vw,54px);font-weight:500;letter-spacing:-.065em}
+.shop-type-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.shop-type-tabs button{border:1px solid #dedede!important;border-radius:999px!important;padding:11px 20px!important;background:#fff!important;color:#222!important;font-size:12px!important;min-height:42px}
+.shop-type-tabs button.active{background:#111!important;color:#fff!important;border-color:#111!important}
+@media(max-width:700px){
+ .ss22-intro{padding-bottom:23px}
+ .ss22-intro-video{height:clamp(390px,112vw,570px);max-height:570px}
+ .ss22-intro-video video{object-position:center center}
+ .ss22-intro-logo{width:min(72vw,350px);max-height:43%;opacity:.86}
+ .ss22-entry-links{gap:9px;padding:17px 14px 0}
+ .ss22-entry-pill{min-height:44px;padding:0 19px;gap:8px;font-size:11px}
+ .ss22-latest-minimal{padding-top:25px;padding-bottom:45px}
+ .ss22-latest-minimal .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 11px}
+ .ss22-latest-minimal .store-section-head h2{font-size:19px}
+ .shop-page-title{margin-bottom:17px}
+ .shop-type-tabs{gap:7px;margin-bottom:17px}
+ .shop-type-tabs button{padding:10px 16px!important;min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){.ss22-entry-pill{transition:none}}

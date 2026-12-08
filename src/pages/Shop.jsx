@@ -33,9 +33,9 @@ export default function Shop() {
     return result;
   }, [products, promotions, category, query, availabilityType, sortOrder]);
   return <main className="page container">
-    <div className="page-title shop-page-title"><p className="eyebrow">SS22.WWW / CATÁLOGO</p><h1>{availabilityType === "stock" ? <>Stock inmediato<span>.</span></> : availabilityType === "encargos" ? <>Encargos<span>.</span></> : <>La tienda<span>.</span></>}</h1><p>{availabilityType === "stock" ? "Prendas disponibles para comprar ahora." : availabilityType === "encargos" ? "Prendas disponibles por pedido. Consultá cada publicación." : "Encontrá prendas disponibles y productos por encargo en un solo lugar."}</p></div>
+    <div className="page-title shop-page-title"><h1>{availabilityType === "stock" ? <>Stock inmediato<span>.</span></> : availabilityType === "encargos" ? <>Encargos<span>.</span></> : <>Tienda<span>.</span></>}</h1></div>
     <div className="shop-type-tabs" role="tablist" aria-label="Tipo de producto">
-      {[{id:"todos",label:"Ver todo"},{id:"stock",label:"Stock inmediato"},{id:"encargos",label:"Encargos"}].map(item => <button key={item.id} type="button" role="tab" aria-selected={availabilityType === item.id} className={availabilityType === item.id ? "active" : ""} onClick={() => { setAvailabilityType(item.id); const next = {}; if (item.id !== "todos") next.tipo = item.id; if (category !== "Todos") next.categoria = category; setSearchParams(next); }}><span>{item.label}</span></button>)}
+      {[{id:"todos",label:"Todo"},{id:"stock",label:"Stock"},{id:"encargos",label:"Encargos"}].map(item => <button key={item.id} type="button" role="tab" aria-selected={availabilityType === item.id} className={availabilityType === item.id ? "active" : ""} onClick={() => { setAvailabilityType(item.id); const next = {}; if (item.id !== "todos") next.tipo = item.id; if (category !== "Todos") next.categoria = category; setSearchParams(next); }}><span>{item.label}</span></button>)}
     </div>
     <div className="shop-tools">
       <label className="search-box"><Search size={17}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Buscar prendas..."/></label>
@@ -43,7 +43,7 @@ export default function Shop() {
     </div>
     <div className="shop-filter-row">
       <span className="shop-results-count">{filtered.length} {filtered.length === 1 ? "prenda" : "prendas"}</span>
-      <label className="sort-filter"><SlidersHorizontal size={15}/><span>Precio y orden:</span>
+      <label className="sort-filter"><SlidersHorizontal size={15}/><span>Orden:</span>
         <select value={sortOrder} onChange={e => setSortOrder(e.target.value)} aria-label="Ordenar productos">
           <option value="newest">Más recientes</option>
           <option value="price-desc">Precio: de mayor a menor</option>
